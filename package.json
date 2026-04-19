@@ -1,0 +1,21 @@
+{
+  "name": "interior-dimension-ai",
+  "version": "1.0.0",
+  "description": "AI assisted room and interior dimension estimator for design planning.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "interior-design",
+    "dimensions",
+    "gemini",
+    "render"
+  ],
+  "license": "MIT"
+}

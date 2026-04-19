@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interior Dimension AI</title>
+    <meta name="description" content="AI assisted room dimension estimates for interior design planning.">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Project header">
+        <div>
+          <p class="eyebrow">Interior Dimension AI</p>
+          <h1>Room dimensions from a photo, plan, and one known reference.</h1>
+        </div>
+        <div class="status-strip" id="api-status">Checking AI key</div>
+      </section>
+
+      <section class="workspace" aria-label="Dimension workspace">
+        <form class="input-pane" id="measure-form">
+          <div class="section-heading">
+            <span>Input</span>
+            <button class="plain-button" type="button" id="sample-button">Load sample</button>
+          </div>
+
+          <label class="field">
+            <span>Room photo or floor plan</span>
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+
+          <label class="field">
+            <span>Room type</span>
+            <select id="room-type">
+              <option>Living room</option>
+              <option>Bedroom</option>
+              <option>Kitchen</option>
+              <option>Office</option>
+              <option>Bathroom</option>
+              <option>Retail space</option>
+            </select>
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Known length</span>
+              <input id="reference-length" type="number" min="0" step="0.01" placeholder="3">
+            </label>
+            <label class="field">
+              <span>Unit</span>
+              <select id="unit-system">
+                <option value="imperial">Feet</option>
+                <option value="metric">Meters</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Reference label</span>
+            <input id="reference-label" type="text" placeholder="door width, tile edge, sofa length">
+          </label>
+
+          <label class="field">
+            <span>Design notes</span>
+            <textarea id="notes" rows="5" placeholder="Example: Need sofa clearance, TV wall width, rug size, and paint estimate."></textarea>
+          </label>
+
+          <button class="primary-button" type="submit">Estimate dimensions</button>
+          <p class="fine-print">For planning only. Final furniture, cabinetry, flooring, and construction dimensions need field verification.</p>
+        </form>
+
+        <section class="stage-pane" aria-label="Image measurement stage">
+          <div class="stage-copy">
+            <p class="eyebrow">Scale marker</p>
+            <h2>Click two points on a known span.</h2>
+            <p>Use a door, tile, window, cabinet, or any object with a reliable real-world length.</p>
+          </div>
+          <div class="image-stage">
+            <canvas id="preview-canvas" width="980" height="650" aria-label="Image preview canvas"></canvas>
+            <div class="empty-state" id="empty-state">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80" alt="Modern interior with clean furniture lines">
+              <span>Upload a room image or load the sample plan.</span>
+            </div>
+          </div>
+          <div class="measurement-readout" id="measurement-readout">
+            Reference span: not marked
+          </div>
+        </section>
+
+        <section class="output-pane" aria-label="Dimension results">
+          <div class="section-heading">
+            <span>Output</span>
+            <button class="plain-button" type="button" id="download-button" disabled>Download CSV</button>
+          </div>
+          <div class="result-block" id="results">
+            <p class="muted">Your measurement schedule will appear here.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
